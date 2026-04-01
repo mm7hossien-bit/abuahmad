@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام التقارير الميدانية | كراج الميكانيك</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+<div class="app">
+    <div class="form-panel">
+        <div class="form-header">
+            <img src="https://media.discordapp.net/attachments/1483833032183119962/1486653286890082365/5f14fe0c1305aba8.png?ex=69c64944&is=69c4f7c4&hm=7597781bdd87e412453225f1fdbf66e79e78d6f9fc97795a216d44c58ba607cb&=&format=webp&quality=lossless" alt="Logo" class="logo-img">
+            <span>تفاصيل التقرير الميداني</span>
+            <div class="discord-login" id="discordLoginBtn">
+                <i class="fab fa-discord"></i> تسجيل الدخول
+            </div>
+        </div>
+        <div class="form-body">
+            <div id="discordUserInfo" class="discord-user-info" style="display: none;">
+                <img id="userAvatar" src="" alt="avatar">
+                <span id="userName"></span>
+                <button id="logoutBtn" class="btn-logout">تسجيل خروج</button>
+            </div>
+            <div id="guildSelector" style="display: none;">
+                <select id="guildSelect"><option>اختر السيرفر</option></select>
+                <select id="channelSelect"><option>اختر الروم</option></select>
+                <button id="fetchWebhooksBtn" class="btn-small">جيب Webhook</button>
+                <select id="webhookSelect" style="width:100%; margin-top:8px;"><option>اختر webhook (اختياري)</option></select>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group"><label><i class="fas fa-hashtag"></i> رقم التقرير</label><input type="text" id="reportNum" value="1"></div>
+                <div class="form-group"><label><i class="fas fa-calendar-day"></i> اليوم</label><input type="text" id="reportDay" value="الأربعاء"></div>
+                <div class="form-group"><label><i class="fas fa-clock"></i> الساعة</label><input type="text" id="reportTime" value="8:00 م - 9:00 م"></div>
+                <div class="form-group"><label><i class="fas fa-calendar-alt"></i> التاريخ</label><input type="text" id="reportDate" value="2025/26/11"></div>
+            </div>
+
+            <div class="form-header sub-header"><i class="fas fa-users"></i> الهيكل الإداري</div>
+            <div class="form-row">
+                <div class="form-group"><label><i class="fas fa-car"></i> قيادة الكراج</label><input type="text" id="garageLeadership" placeholder="..."></div>
+                <div class="form-group"><label><i class="fas fa-user-tie"></i> المشرف العام</label><input type="text" id="generalSupervisor" placeholder="..."></div>
+                <div class="form-group full-width"><label><i class="fas fa-chalkboard-user"></i> مشرفين المناطق</label><textarea id="areaSupervisors" rows="2" placeholder="أسماء المشرفين"></textarea></div>
+                <div class="form-group"><label><i class="fas fa-people-arrows"></i> الموجة الميداني</label><input type="text" id="fieldWave" placeholder="..."></div>
+                <div class="form-group"><label><i class="fas fa-user-friends"></i> نائب موجه</label><input type="text" id="deputyGuide" placeholder="..."></div>
+                <div class="form-group"><label><i class="fas fa-headset"></i> مركز الاتصالات</label><input type="text" id="comCenter" placeholder="..."></div>
+                <div class="form-group"><label><i class="fas fa-gamepad"></i> لاعب معتمد</label><input type="text" id="certifiedPlayer" placeholder="..."></div>
+            </div>
+
+            <div class="form-header sub-header"><i class="fas fa-id-card"></i> مجموعات السيارات</div>
+            <div class="form-row">
+                <div class="form-group"><label><i class="fas fa-truck"></i> لوس (LOS)</label><textarea id="losCodes" rows="3" placeholder="G-000&#10;G-001"></textarea></div>
+                <div class="form-group"><label><i class="fas fa-car-side"></i> ساندي (Sandy)</label><textarea id="sandyCodes" rows="3" placeholder="G-003&#10;G-004"></textarea></div>
+                <div class="form-group"><label><i class="fas fa-motorcycle"></i> بوليتو (Bolito)</label><textarea id="bolitoCodes" rows="3" placeholder="G-005&#10;G-006"></textarea></div>
+                <div class="form-group"><label><i class="fas fa-sign-out-alt"></i> تسجيل خروج</label><textarea id="checkoutCodes" rows="3" placeholder="G-007&#10;G-008"></textarea></div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group"><label><i class="fas fa-palette"></i> لون الإمبيد</label><input type="color" id="embedColor" value="#ff9f4a"></div>
+                <div class="form-group full-width"><label><i class="fas fa-image"></i> صورة مصغرة (URL)</label><input type="url" id="thumbnailUrl" placeholder="https://example.com/image.png"></div>
+            </div>
+
+            <div class="webhook-section">
+                <button id="unlockWebhookBtn" class="btn btn-secondary"><i class="fas fa-lock"></i> إدخال Webhook</button>
+                <div id="webhookPasswordContainer" style="display: none; margin-top: 0.5rem;">
+                    <input type="password" id="webhookPassword" placeholder="كلمة السر" style="width: 100%;">
+                    <button id="verifyWebhookPasswordBtn" class="btn-small" style="margin-top: 0.5rem;">تأكيد</button>
+                </div>
+                <div id="webhookInputContainer" style="display: none; margin-top: 0.5rem;">
+                    <input type="url" id="webhookUrl" placeholder="https://discord.com/api/webhooks/..." style="width: 100%;">
+                    <button id="saveWebhookBtn" class="btn-small" style="margin-top: 0.5rem;">حفظ Webhook</button>
+                    <button id="cancelWebhookBtn" class="btn-small" style="margin-top: 0.5rem;">إلغاء</button>
+                </div>
+                <div id="webhookStatus" class="webhook-status"></div>
+            </div>
+
+            <div class="auto-send-bar">
+                <button id="startAutoBtn" class="btn btn-auto"><i class="fas fa-clock"></i> بدء الإرسال التلقائي (60 دقيقة)</button>
+                <button id="stopAutoBtn" class="btn btn-danger"><i class="fas fa-stop"></i> إيقاف</button>
+                <span id="autoStatus" class="auto-status"></span>
+            </div>
+
+            <div class="button-group">
+                <button id="sendBtn" class="btn btn-primary" disabled><i class="fab fa-discord"></i> إرسال الإمبيد</button>
+                <button id="copyBtn" class="btn btn-secondary"><i class="fas fa-copy"></i> نسخ التقرير</button>
+            </div>
+            <div id="statusMsg" class="status"></div>
+            <div id="cooldownMsg" class="cooldown"></div>
+        </div>
+    </div>
+
+    <div class="discord-panel">
+        <div class="discord-header">
+            <div><i class="fab fa-discord"></i> #التقارير-الميدانية</div>
+            <div class="discord-status"><i class="fas fa-circle"></i> متصل</div>
+        </div>
+        <div class="discord-chat" id="discordChat">
+            <div class="message">
+                <div class="message-avatar"><img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="avatar"></div>
+                <div class="message-content">
+                    <div class="message-author">
+                        <span class="author-name">شكل التقارير</span>
+                        <span class="timestamp" id="previewTimestamp">اليوم في --:--</span>
+                    </div>
+                    <div id="previewEmbed"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
